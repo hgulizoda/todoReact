@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 
 const App = () => {
-  const storedTodos = JSON.parse(localStorage.getItem("todos"));
-  const [todos, setTodos] = useState(storedTodos.length ? storedTodos : []);
+  const storedTodos = JSON.parse(localStorage.getItem("todos")) || [];
+  const [todos, setTodos] = useState(storedTodos);
   const [updated, setValue] = useState(null);
   const [totalImportant, setImportant] = useState(0);
   const [totalSecondary, setSecondary] = useState(0);
