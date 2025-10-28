@@ -14,6 +14,7 @@ const App = () => {
   useEffect(() => {
     setImportant(todos.filter((todo) => todo.isImportant).length);
     setSecondary(todos.filter((todo) => !todo.isImportant).length);
+    localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
   useEffect(() => {
